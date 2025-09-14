@@ -20,6 +20,6 @@
 \author{smak}
 
 \examples{
-	x <- rnorm(0, 1, 100)
+	x <- rnorm(mean = 0, sd = 1, n = 100)
 	logistic(x, a = 1.5, b = 1, D = 1)
 }
