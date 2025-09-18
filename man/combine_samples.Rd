@@ -25,6 +25,8 @@ combined_sample <- combine_samples(
 	n = c(4509, 3086, 4321, 4091)
 )
 
+combined_sample
+
 combined_sample["var"]
 
 }
