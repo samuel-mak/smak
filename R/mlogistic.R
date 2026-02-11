@@ -22,12 +22,12 @@ mlogistic <- function(x, a, b, D) {
 
 	y <- lapply(
 		1:max_length,
-		FUN = function(i) {
+		FUN = function(e) {
 			y <- logistic(
 				x = x,
-				a = params$a[i],
-				b = params$b[i],
-				D = params$D[i]
+				a = params$a[e],
+				b = params$b[e],
+				D = params$D[e]
 			)
 
 			y <- data.frame(
