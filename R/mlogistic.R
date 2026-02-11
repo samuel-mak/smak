@@ -11,7 +11,7 @@ mlogistic <- function(x, a, b, D) {
 
 	params <- lapply(
 		params,
-		FUN = function(param){
+		FUN = function(param) {
 			if (length(param) == 1) {
 				rep(param, max_length)
 			} else {
@@ -31,7 +31,7 @@ mlogistic <- function(x, a, b, D) {
 			)
 
 			y <- data.frame(
-				i = i,
+				e = e,
 				x = x,
 				y = y
 			)
