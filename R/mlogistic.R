@@ -1,4 +1,4 @@
-mlogistic <- function(x, a, b, D = 1) {
+mlogistic <- function(x, a, b, D) {
 
 	params <- list(a = a, b = b, D = D)
 
@@ -6,7 +6,7 @@ mlogistic <- function(x, a, b, D = 1) {
 	lengths <- sapply(params, length)
 	max_length <- max(lengths)
 	if (!all(lengths %in% c(1, max_length))) {
-		stop("vector lengths are different")
+		stop("the a, b, and D vectors can only be of length 1 or length > 1 and is fixed across those with length > 1")
 	}
 
 	params <- lapply(
