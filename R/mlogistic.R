@@ -33,7 +33,7 @@ mlogistic <- function(x, a, b, D = 1) {
 			y <- data.frame(
 				i = i,
 				x = x,
-				p = p
+				y = y
 			)
 
 			return(y)
