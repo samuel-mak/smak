@@ -1,0 +1,46 @@
+mlogistic <- function(x, a, b, D = 1) {
+
+	params <- list(a = a, b = b, D = D)
+
+	# Check vector lengths
+	lengths <- sapply(params, length)
+	max_length <- max(lengths)
+	if (!all(lengths %in% c(1, max_length))) {
+		stop("vector lengths are different")
+	}
+
+	params <- lapply(
+		params,
+		FUN = function(param){
+			if (length(param) == 1) {
+				rep(param, max_length)
+			} else {
+				param
+			}
+		}
+	)
+
+	y <- lapply(
+		1:max_length,
+		FUN = function(i) {
+			y <- logistic(
+				x = x,
+				a = params$a[i],
+				b = params$b[i],
+				D = params$D[i]
+			)
+
+			y <- data.frame(
+				i = i,
+				x = x,
+				p = p
+			)
+
+			return(y)
+		}
+	)
+
+	y <- do.call(base::rbind, y)
+
+	return(y)
+}
