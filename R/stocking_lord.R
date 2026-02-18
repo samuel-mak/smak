@@ -10,7 +10,7 @@ F <- function(params, bx, ax, by, ay, Dx, Dy, x, w)
 	SD <- (Tx - Ty)^2
 
 	# Weighted Sum of Squared Differences
-	WSSD <- sum(D2 * w)
+	WSSD <- sum(SD * w)
 
 	return(WSSD)
 }
@@ -32,4 +32,6 @@ stocking_lord <- function(bx, ax, Dx, by, ay, Dy, x, w = 1,
 		w = w,
 		...
 	)
+
+	return(results)
 }
