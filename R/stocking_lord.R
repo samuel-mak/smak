@@ -1,28 +1,35 @@
-D_TCC <- function(params, x, bx, ax, by, ay, Dx, Dy) {
-	A <- params["A"]
-	B <- params["B"]
+F <- function(params, bx, ax, by, ay, Dx, Dy, x, w)
+{
+	A <- params[1] # slope
+	B <- params[2] # intercept
 
 	Tx <- summed_logistic(x = x, b = bx, a = ax, D = Dx)
 	Ty <- summed_logistic(x = x, b = (A * by) + B, a = ay / A, D = Dy)
 
-	D2 <- (Tx - Ty)^2
+	# Squared Differences
+	SD <- (Tx - Ty)^2
 
-	mean_D2 <- mean(D2)
+	# Weighted Sum of Squared Differences
+	WSSD <- sum(D2 * w)
 
-	return(mean_D2)
+	return(WSSD)
 }
 
-stocking_lord <- function(x, bx, ax, Dx, by, ay, Dy, par = c(A = 1, B = 0), ...) {
-	optim(
+# Exposing arguments for F explicitly as F is an internal function
+stocking_lord <- function(bx, ax, Dx, by, ay, Dy, x, w = 1,
+	par = c(1, 0), method = "BFGS", hessian = TRUE, ...)
+{
+	results <- optim(
 		par = par,
-		fn = D_TCC,
-		x = x,
+		fn = F,
 		bx = bx,
 		ax = ax,
 		Dx = Dx,
 		by = by,
 		ay = ay,
 		Dy = Dy,
+		x = x,
+		w = w,
 		...
 	)
 }
