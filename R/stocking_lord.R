@@ -3,7 +3,7 @@ D_TCC <- function(params, x, bx, ax, by, ay, Dx, Dy) {
 	B <- params["B"]
 
 	Tx <- summed_logistic(x = x, b = bx, a = ax, D = Dx)
-	Ty <- summed_logistic(x = x, b = (A * by) + B, a = (A * ay), D = Dy)
+	Ty <- summed_logistic(x = x, b = (A * by) + B, a = ay / A, D = Dy)
 
 	D2 <- (Tx - Ty)^2
 
