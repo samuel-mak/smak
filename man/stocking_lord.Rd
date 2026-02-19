@@ -73,9 +73,11 @@
 
 \examples{
 
+options(width = 150)
+
 # Set simulation parameters
 # Number of pairs of Stocking-Lord population coefficients (theta)
-I <- 200
+I <- 10
 # Number of parameter sets
 J <- 100
 # Number of items in a parameter set
@@ -93,7 +95,7 @@ r_to_a <- function(r)
 }
 
 # Simulate data
-set.seed(177)
+set.seed(777)
 
 # Define A and B
 A <- exp(runif(n = I, min = -5, max = 3))
@@ -107,8 +109,11 @@ simF <- function(i)
 	b <- theta$B[i]
 	a <- theta$A[i]
 
+	a_est <- c()
+	b_est <- c()
 	a_error <- c()
 	b_error <- c()
+
 	# Param set j
 	for (j in 1:J) {
 		# Generate bx
@@ -136,16 +141,16 @@ simF <- function(i)
 			x = seq(-3, 3, 0.25),
 			w = 1
 		)
-		a_est <- results$par[1]
-		b_est <- results$par[2]
+		a_est[j] <- a_est_j <- log(results$par[1])
+		b_est[j] <- b_est_j <- results$par[2]
 		
-		# Evaluation
-		# Bias
-		a_error[j] <- log(a_est) - log(a)
-		b_error[j] <- b_est - b
+		a_error[j] <- a_est_j - log(a)
+		b_error[j] <- b_est_j - b
 	}
 
-	result_i <- list(a_error = a_error, b_error = b_error)
+	result_i <- list(a_est = a_est, b_est = b_est, a_error = a_error,
+		b_error = b_error)
+
 	return(result_i)
 }
 
@@ -153,18 +158,41 @@ sim_result <- lapply(
 	1:I,
 	FUN = function(i)
 	{
-		error <- simF(i)
-		bias <- setNames(sapply(error, mean), nm = c("A", "B"))
-		se2 <- setNames(sapply(error, var), nm = c("A", "B"))
-		sim_result <- data.frame(bias = bias, se2 = se2)
-		sim_result <- STAR::rownames_as_column(sim_result)
-		sim_result[, "A"] <- theta$A[i]
-		sim_result[, "B"] <- theta$B[i]
-		return(sim_result)
+		sim_result_i <- simF(i)
+
+		theta_i <- c(theta$A[i], theta$B[i])
+		theta_i <- setNames(theta_i, nm = c("a", "b"))
+
+		mce <- sapply(sim_result_i, mean)
+		mce <- setNames(mce, c("a_mce", "b_mce", "a_mcb", "b_mcb"))
+
+		mcv <- sapply(sim_result_i, var)
+		mcv <- setNames(mcv, c("a_mcev", "b_mcev", "a_mcbv", "b_mcbv"))
+
+		mc_result_i <- c(mce, mcv)
+		mc_result_i <- mc_result_i[c("a_mce", "a_mcev", "a_mcb",
+			"a_mcbv", "b_mce", "b_mcev", "b_mcb", "b_mcbv")]
+		mc_result_i <- append(mc_result_i, theta_i, after = 0)
+		mc_result_i[c("a_mce", "a_mcb")] <- exp(mc_result_i[c("a_mce", "a_mcb")])
+
+		return(mc_result_i)
 	}
 )
 
 sim_result <- do.call(base::rbind, sim_result)
+
+# a - true a value
+# b - true b value
+# a_mce - Monte Carlo estimate of a
+# a_mcev - Monte Carlo variance of estimates of a
+# a_mcb - Monte Carlo estimate of bias of estimates of a
+# a_mcbv - Monte Carlo variance of estimates of bias of estimates of a
+# b_mce - Monte Carlo estimate of b
+# b_mcev - Monte Carlo variance of estimates of b
+# b_mcb - Monte Carlo estimate of bias of estimates of b
+# b_mcbv - Monte Carlo variance of estimates of bias of estimates of b
+
+sim_result
 }
 
 
