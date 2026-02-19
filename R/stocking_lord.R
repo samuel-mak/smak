@@ -1,4 +1,6 @@
-F <- function(params, bx, ax, by, ay, Dx, Dy, x, w)
+# True Score Weighted Sum of Squared Differences of common items between
+# calibration x and y
+T_WSSD <- function(params = c(1, 0), bx, ax, by, ay, Dx, Dy, x, w)
 {
 	A <- params[1] # slope
 	B <- params[2] # intercept
@@ -15,13 +17,13 @@ F <- function(params, bx, ax, by, ay, Dx, Dy, x, w)
 	return(WSSD)
 }
 
-# Exposing arguments for F explicitly as F is an internal function
+# Exposing arguments for T_WSSD explicitly as T_WSSD is an internal function
 stocking_lord <- function(bx, ax, Dx, by, ay, Dy, x, w = 1,
 	par = c(1, 0), method = "BFGS", hessian = TRUE, ...)
 {
 	results <- optim(
 		par = par,
-		fn = F,
+		fn = T_WSSD,
 		bx = bx,
 		ax = ax,
 		Dx = Dx,
@@ -30,8 +32,12 @@ stocking_lord <- function(bx, ax, Dx, by, ay, Dy, x, w = 1,
 		Dy = Dy,
 		x = x,
 		w = w,
+		method = method,
+		hessian = hessian,
 		...
 	)
+
+	results[["method"]] <- method
 
 	return(results)
 }
