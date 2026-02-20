@@ -1,11 +1,13 @@
 Package: smak
-Title: Data slave
-Version: 0.0.0.9000
+Title: smak
+Version: 0.1.0
 Authors@R: 
-    person("Samuel", "Mak", , "samuel_mak2@outlook.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+	person(
+		"Samuel", "Mak", 
+		email = "samuel_mak@outlook.com",
+		role = c("aut", "cre", "ctb")
+	)
+Description: A collection of R functions I use
+License: GPLv2
 Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.1.2
+Depends: R (>= 4.1.0)
