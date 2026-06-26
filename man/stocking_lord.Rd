@@ -13,7 +13,7 @@
 		Dy,
 		x, 
 		w = 1,
-		par = c(1, 0),
+		par = els(bx, by),
 		method = "BFGS",
 		hessian = TRUE,
 		...
@@ -54,7 +54,7 @@
 	}
 	\item{par}{
 		A numeric vector of length 2 with the 1st and 2nd values for
-		the initial values for A and B respectively
+		the initial values of A and B for the optimization respectively.
 	}
 	\item{method}{
 		Optimisation method. See `optim` for options and details.

@@ -19,7 +19,7 @@ T_WSSD <- function(params = c(1, 0), bx, ax, by, ay, Dx, Dy, x, w)
 
 # Exposing arguments for T_WSSD explicitly as T_WSSD is an internal function
 stocking_lord <- function(bx, ax, Dx, by, ay, Dy, x, w = 1,
-	par = c(1, 0), method = "BFGS", hessian = TRUE, ...)
+	par = els(bx, by), method = "BFGS", hessian = TRUE, ...)
 {
 	results <- optim(
 		par = par,
